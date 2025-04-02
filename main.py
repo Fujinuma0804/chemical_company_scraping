@@ -5,26 +5,44 @@ from tkinter import ttk
 import os
 import sys
 import subprocess
+from core.app_state import State
+from core.casno_list import CasnoList
 
 
 class MainDisplay:
+
     BACKGROUND_COLOR = "#ffe4c4"
 
     def __init__(self):
         self.root = tk.Tk()
+        self.state = State.INITIAL
         self.set_layout()
 
     def __del__(self):
         pass
 
+    def start(self):
+        self.state = State.RUNNING
+        self.set_state()
+        cl = CasnoList(file_url=self.file_path)
+        casno_list = cl.get_casno_list(self.combo.get())
+
+        print(casno_list)
+
+    def stop(self):
+        self.state = State.FINISH
+        self.set_state()
+
     def disp_input_folder(self):
-        file_path = filedialog.askopenfilename(
+        self.file_path = filedialog.askopenfilename(
             initialdir=os.path.join(os.getcwd(), 'input'),
             title="Select a file",
             filetypes=[("Excel Files", "*.xlsx*")]
         )
-        if file_path:
-            print(f"Selected file: {file_path}")
+        if self.file_path:
+            print(f"Selected file: {self.file_path}")
+            self.state = State.IMPORT
+            self.set_state()
 
     def disp_output_folder(self):
         dir_path = os.path.join(os.getcwd(), 'output')
@@ -32,6 +50,8 @@ class MainDisplay:
             print(f"Folder not found: {dir_path}")
             return
         subprocess.Popen(f'explorer "{dir_path}"')
+        self.state = State.EXPORT
+        self.set_state()
 
     def set_center_position(
         self,
@@ -72,13 +92,16 @@ class MainDisplay:
 
         font = Font(family="Meiryo UI", size=11)
 
-        self.btn1 = tk.Button(text="Execute", command=lambda: self.start())
-        self.btn1.configure(font=font, bg="#ffff7a")
-        self.btn1.place(x=20, y=20, width=80, height=60)
+        self.btn_excute = tk.Button(
+            text="Execute",
+            command=lambda: self.start()
+        )
+        self.btn_excute.configure(font=font)
+        self.btn_excute.place(x=20, y=20, width=80, height=60)
 
-        self.btn2 = tk.Button(text="Cancel", command=lambda: self.stop())
-        self.btn2.configure(font=font, bg="#ffff7a")
-        self.btn2.place(x=110, y=20, width=80, height=60)
+        self.btn_cancel = tk.Button(text="Cancel", command=lambda: self.stop())
+        self.btn_cancel.configure(font=font)
+        self.btn_cancel.place(x=110, y=20, width=80, height=60)
 
         font = Font(family="Meiryo UI", size=10)
         self.combo = ttk.Combobox(
@@ -120,7 +143,7 @@ class MainDisplay:
         self.txt_result.place(x=20, y=90, width=710, height=25)
         self.set_result('Please click the "Execute" button.')
 
-        self.set_button_normal()
+        self.set_state()
 
         self.root.mainloop()
 
@@ -131,11 +154,46 @@ class MainDisplay:
         self.txt_result["state"] = tk.DISABLED
         self.root.update_idletasks()
 
-    def set_button_normal(self):
-        self.btn1["state"] = tk.NORMAL
-        self.btn2["state"] = tk.DISABLED
-        self.btn1.configure(bg="#ffff7a")
-        self.btn2.configure(bg="lightgray")
+    def set_state(self):
+        if (self.state == State.INITIAL):
+            self.btn_excute["state"] = tk.DISABLED
+            self.btn_excute.configure(bg="lightgray")
+            self.btn_cancel["state"] = tk.DISABLED
+            self.btn_cancel.configure(bg="lightgray")
+            self.btn_input_files["state"] = tk.NORMAL
+            self.btn_input_files.configure(bg="#ffff7a")
+            self.btn_output_files["state"] = tk.DISABLED
+            self.btn_output_files.configure(bg="lightgray")
+        if (self.state == State.IMPORT):
+            self.btn_excute["state"] = tk.NORMAL
+            self.btn_excute.configure(bg="#ffff7a")
+            self.btn_output_files["state"] = tk.DISABLED
+            self.btn_output_files.configure(bg="lightgray")
+        if (self.state == State.RUNNING):
+            self.btn_excute["state"] = tk.DISABLED
+            self.btn_excute.configure(bg="lightgray")
+            self.btn_cancel["state"] = tk.NORMAL
+            self.btn_cancel.configure(bg="#ffff7a")
+            self.btn_input_files["state"] = tk.DISABLED
+            self.btn_input_files.configure(bg="lightgray")
+            self.btn_output_files["state"] = tk.DISABLED
+            self.btn_output_files.configure(bg="lightgray")
+        if (self.state == State.FINISH):
+            self.btn_excute["state"] = tk.NORMAL
+            self.btn_excute.configure(bg="#ffff7a")
+            self.btn_cancel["state"] = tk.DISABLED
+            self.btn_cancel.configure(bg="lightgray")
+            self.btn_input_files["state"] = tk.NORMAL
+            self.btn_input_files.configure(bg="#ffff7a")
+            self.btn_output_files["state"] = tk.NORMAL
+            self.btn_output_files.configure(bg="#ffff7a")
+        if (self.state == State.EXPORT):
+            self.btn_input_files["state"] = tk.NORMAL
+            self.btn_input_files.configure(bg="#ffff7a")
+            self.btn_excute["state"] = tk.DISABLED
+            self.btn_excute.configure(bg="lightgray")
+            self.btn_output_files["state"] = tk.DISABLED
+            self.btn_output_files.configure(bg="lightgray")
 
 
 def main():
