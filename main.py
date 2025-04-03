@@ -7,6 +7,7 @@ import sys
 import subprocess
 from core.app_state import State
 from core.casno_list import CasnoList
+from scraper.scraper import Scraper
 
 
 class MainDisplay:
@@ -21,13 +22,17 @@ class MainDisplay:
     def __del__(self):
         pass
 
+    def callback_scraper(self, result):
+        print(result)
+        self.set_result(self.combo.get()+":"+result)
+
     def start(self):
         self.state = State.RUNNING
         self.set_state()
         cl = CasnoList(file_url=self.file_path)
         casno_list = cl.get_casno_list(self.combo.get())
-
-        print(casno_list)
+        scraper = Scraper(casno_list=casno_list, target_name=self.combo.get(), cb=self.callback_scraper)
+        scraper.start()
 
     def stop(self):
         self.state = State.FINISH

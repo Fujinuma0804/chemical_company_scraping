@@ -10,7 +10,7 @@ class By(object):
     SITE_NAME_ECHEM = 'Chemnet(EN)'
     SITE_NAME_ECHA = 'Chemblink'
 
-    # SERVICE_IQVIA = 'chemicalintelligence.iqvia.com'
+    # SERVICE_IQVIA = 'https://www.customerportal.iqvia.com'
     # SERVICE_ECHEM = 'www.e-chemsearch.jp'
 
     # MAX_GET_ROWS = 0
