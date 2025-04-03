@@ -1,0 +1,37 @@
+from subprocess import CREATE_NO_WINDOW
+from selenium import webdriver
+from selenium.webdriver.chrome.service import Service
+import os
+from core.by import By as by
+from scraper.scraper_cheme import ScraperCheme
+
+
+class ChemicalDataDetailScraper:
+
+    def __init__(self, site_url, target_name, casno_list, callback):
+        self.site_url = site_url
+        self.target_name = target_name
+        self.casno_list = casno_list
+        self.callback = callback
+
+    def __del__(self):
+        pass
+
+    def open_browser(self):
+
+        profile_path = f'{os.getcwd()}\\profile_edge'
+        os.makedirs(profile_path, exist_ok=True)
+
+        options = webdriver.EdgeOptions()
+
+        options.add_experimental_option('excludeSwitches', ['enable-logging'])
+        options.add_experimental_option("excludeSwitches", ['enable-automation', 'enable-logging'])
+        options.page_load_strategy = 'eager'
+
+        service = Service(executable_path='./core/msedgedriver.exe')
+        service.creation_flags = CREATE_NO_WINDOW
+        driver = webdriver.ChromiumEdge(service=service, options=options)
+        driver.get(self.site_url)
+        if self.target_name == by.SITE_NAME_CHEME:
+            cheme = ScraperCheme(driver, self.casno_list, self.callback)
+            cheme.startScraper()

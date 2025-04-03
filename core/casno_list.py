@@ -33,16 +33,16 @@ class CasnoList:
         return self.df_casno.iloc[row, self.COL_CAS_NO]
 
     def get_iq_via(self, row):
-        return True if self.df_casno.iloc[row, self.COL_IQ_VIA] == 'o' else False
+        return self.df_casno.iloc[row, self.COL_IQ_VIA] == 'o'
 
     def get_chem_e(self, row):
-        return True if self.df_casno.iloc[row, self.COL_CHEM_E] == 'o' else False
+        return self.df_casno.iloc[row, self.COL_CHEM_E] == 'o'
 
     def get_e_chem(self, row):
-        return True if self.df_casno.iloc[row, self.COL_E_CHEM] == 'o' else False
+        return self.df_casno.iloc[row, self.COL_E_CHEM] == 'o'
 
     def get_echa(self, row):
-        return True if self.df_casno.iloc[row, self.COL_ECHA] == 'o' else False
+        return self.df_casno.iloc[row, self.COL_ECHA] == 'o'
 
     def get_casno_list_for_chem_e(self):
         list = []

@@ -25,6 +25,9 @@ class MainDisplay:
     def callback_scraper(self, result):
         print(result)
         self.set_result(self.combo.get()+":"+result)
+        if result == "completed":
+            self.state = State.FINISH
+            self.set_state()
 
     def start(self):
         self.state = State.RUNNING
