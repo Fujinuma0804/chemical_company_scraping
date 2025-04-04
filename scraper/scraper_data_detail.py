@@ -6,7 +6,7 @@ from core.by import By as by
 from scraper.scraper_cheme import ScraperCheme
 
 
-class ChemicalDataDetailScraper:
+class ScraperDataDetail:
 
     def __init__(self, site_url, target_name, casno_list, callback):
         self.site_url = site_url
@@ -35,3 +35,9 @@ class ChemicalDataDetailScraper:
         if self.target_name == by.SITE_NAME_CHEME:
             cheme = ScraperCheme(driver, self.casno_list, self.callback)
             cheme.startScraper()
+        elif self.target_name == by.SITE_NAME_IQVIA:
+            print("IQVIA")
+        elif self.target_name == by.SITE_NAME_ECHEM:
+            print("ECHEM")
+        else:
+            print("ECHA")

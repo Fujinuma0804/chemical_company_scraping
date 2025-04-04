@@ -1,7 +1,7 @@
 # import time
 
 from core.by import By
-from scraper.chemical_data_detail_scraper import ChemicalDataDetailScraper
+from scraper.scraper_data_detail import ScraperDataDetail
 
 
 class Scraper:
@@ -13,7 +13,7 @@ class Scraper:
     def start(self):
         self.cb("Initializing...")
         site_url = self.state_url()
-        cdds = ChemicalDataDetailScraper(site_url, self.target_name, self.casno_list, self.cb)
+        cdds = ScraperDataDetail(site_url, self.target_name, self.casno_list, self.cb)
         cdds.open_browser()
 
         # try:
