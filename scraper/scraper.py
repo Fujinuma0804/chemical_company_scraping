@@ -12,18 +12,7 @@ class Scraper:
         self.cb("Initializing...")
         site_url = self.state_url()
         cdds = ScraperDataDetail(site_url, self.target_name, self.casno_list, self.cb)
-        cdds.open_browser()
-
-        # try:
-
-        #     for i in range(len(self.casno_list)):
-        #         time.sleep(1.0)
-        #         self.cb(f"{i} of {len(self.casno_list)}")
-        # except Exception as e:
-        #     raise e
-        # finally:
-        #     self.cb("completed")
-        #     del cdds
+        return cdds.open_browser()
 
     def state_url(self):
         if self.target_name == By.SITE_NAME_IQVIA:

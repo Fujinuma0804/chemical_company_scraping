@@ -34,7 +34,7 @@ class ScraperDataDetail:
         driver.get(self.site_url)
         if self.target_name == by.SITE_NAME_CHEME:
             cheme = ScraperCheme(driver, self.casno_list, self.callback)
-            cheme.startScraper()
+            return cheme.startScraper()
         elif self.target_name == by.SITE_NAME_IQVIA:
             print("IQVIA")
         elif self.target_name == by.SITE_NAME_ECHEM:

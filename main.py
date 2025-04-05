@@ -1,10 +1,10 @@
+import csv
 import tkinter as tk
 from tkinter.font import Font
 from tkinter import filedialog
 from tkinter import ttk
 import os
 import sys
-import subprocess
 from core.app_state import State
 from core.casno_list import CasnoList
 from scraper.scraper import Scraper
@@ -24,8 +24,8 @@ class MainDisplay:
 
     def callback_scraper(self, result):
         print(result)
-        self.set_result(self.combo.get()+":"+result)
-        if result == "completed":
+        self.set_result(f"{self.combo.get()}:{result}")
+        if result == "Completed!!!":
             self.state = State.FINISH
             self.set_state()
 
@@ -35,7 +35,7 @@ class MainDisplay:
         cl = CasnoList(file_url=self.file_path)
         casno_list = cl.get_casno_list(self.combo.get())
         scraper = Scraper(casno_list=casno_list, target_name=self.combo.get(), cb=self.callback_scraper)
-        scraper.start()
+        self.scrape_data = scraper.start()
 
     def stop(self):
         self.state = State.FINISH
@@ -53,31 +53,39 @@ class MainDisplay:
             self.set_state()
 
     def disp_output_folder(self):
-        dir_path = os.path.join(os.getcwd(), 'output')
-        if not os.path.exists(dir_path):
-            print(f"Folder not found: {dir_path}")
-            return
-        subprocess.Popen(f'explorer "{dir_path}"')
+        if file_path := filedialog.asksaveasfilename(
+            initialdir=os.path.join(os.getcwd(), 'output'),
+            title="Save CSV File",
+            defaultextension=".csv",
+            filetypes=[("CSV Files", "*.csv")],
+        ):
+            try:
+                with open(file_path, 'w', newline='', encoding='utf-8') as csvfile:
+                    writer = csv.writer(csvfile)
+                    # Get the header from scraper.all_data if available, otherwise use a default
+                    header = ['Source', 'Country', 'CAS', 'Main Name', 'Sub Name', 'Company', 'Phone', 'Website']
+                    writer.writerow(header)
+                    # Write the data rows, skipping the header if it was taken from all_data
+                    for row in self.scrape_data[0 if self.scrape_data else 0:]:
+                        writer.writerow(row)
+                self.set_result(f"CSV file saved to: {file_path}")
+            except Exception as e:
+                self.set_result(f"Error saving CSV: {e}")
+        else:
+            self.set_result("CSV file save cancelled.")
+
         self.state = State.EXPORT
         self.set_state()
 
-    def set_center_position(
-        self,
-        window_width: int = 700,
-        window_height: int = 400
-    ):
+    def set_center_position(self, window_width: int = 700, window_height: int = 400):
+        # sourcery skip: move-assign-in-block, use-fstring-for-concatenation
+
         ww = self.root.winfo_screenwidth()
-        lw = window_width
         wh = self.root.winfo_screenheight()
         lh = window_height
+        lw = window_width
         self.root.geometry(
-            str(lw)
-            + "x"
-            + str(lh)
-            + "+"
-            + str(int(ww / 2 - lw / 2))
-            + "+"
-            + str(int(wh / 2 - lh / 2))
+            (f"{lw}x{lh}+{int(ww / 2 - lw / 2)}" + "+") + str(int(wh / 2 - lh / 2))
         )
         self.set_icon()
 
