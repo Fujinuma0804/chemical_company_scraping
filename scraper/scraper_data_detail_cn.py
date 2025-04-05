@@ -3,7 +3,7 @@ from selenium import webdriver
 from selenium.webdriver.chrome.service import Service
 import os
 from core.by import By as by
-from scraper.scraper_cheme import ScraperCheme
+from scraper.scraper_cheme import ScraperChemeCN
 
 
 class ScraperDataDetail:
@@ -33,7 +33,7 @@ class ScraperDataDetail:
         driver = webdriver.ChromiumEdge(service=service, options=options)
         driver.get(self.site_url)
         if self.target_name == by.SITE_NAME_CHEME:
-            cheme = ScraperCheme(driver, self.casno_list, self.callback)
+            cheme = ScraperChemeCN(driver, self.casno_list, self.callback)
             return cheme.startScraper()
         elif self.target_name == by.SITE_NAME_IQVIA:
             print("IQVIA")

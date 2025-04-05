@@ -4,7 +4,7 @@ from bs4 import BeautifulSoup
 from core.by import By as by
 
 
-class ScraperCheme:
+class ScraperChemeCN:
 
     def __init__(self, driver, casno_list, callback):
         self.driver = driver
