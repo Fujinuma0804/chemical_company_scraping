@@ -3,7 +3,8 @@ from selenium import webdriver
 from selenium.webdriver.chrome.service import Service
 import os
 from core.by import By as by
-from scraper.scraper_cheme import ScraperChemeCN
+from scraper.scraper_cheme_cn import ScraperChemeCN
+from scraper.scraper_cheme_en import ScraperChemeEN
 
 
 class ScraperDataDetail:
@@ -35,9 +36,10 @@ class ScraperDataDetail:
         if self.target_name == by.SITE_NAME_CHEME:
             cheme = ScraperChemeCN(driver, self.casno_list, self.callback)
             return cheme.startScraper()
-        elif self.target_name == by.SITE_NAME_IQVIA:
-            print("IQVIA")
         elif self.target_name == by.SITE_NAME_ECHEM:
-            print("ECHEM")
+            cheme = ScraperChemeEN(driver, self.casno_list, self.callback)
+            return cheme.startScraper()
+        elif self.target_name == by.SITE_NAME_IQVIA:
+            print("IQVIA")        
         else:
             print("ECHA")

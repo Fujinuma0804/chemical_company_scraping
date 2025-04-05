@@ -1,5 +1,5 @@
 from core.by import By
-from scraper.scraper_data_detail_cn import ScraperDataDetail
+from scraper.scraper_data_detail import ScraperDataDetail
 
 
 class Scraper:
