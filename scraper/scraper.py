@@ -1,5 +1,3 @@
-# import time
-
 from core.by import By
 from scraper.scraper_data_detail import ScraperDataDetail
 
