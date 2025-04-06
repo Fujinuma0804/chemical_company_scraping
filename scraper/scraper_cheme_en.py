@@ -48,22 +48,22 @@ class ScraperChemeEN:
                                 by_element = by.SITE_NAME_ECHEM
                                 country_element = "China"
                                 cas_element = cas_no
+                                email_element = None
                                 name_main_element = detail_soup.select_one('div.site')
                                 name_sub_element = None
                                 company_element = dl.select_one('div.main table a')
                                 phone_element = detail_soup.select_one('div.main table.tab_bottom tr:nth-of-type(3) > td:nth-of-type(2)')
                                 web_element = detail_soup.select_one('div.main table.tab_bottom tr:nth-of-type(4) > td:nth-of-type(4) > a')
-                                print(phone_element.contents)
-                                print(web_element.text.strip())
 
                                 all_scraper_data.append([
                                     by_element,
-                                    country_element,
                                     cas_element,
                                     name_main_element.text.split('>')[-1].strip() if name_main_element else None,
                                     name_sub_element,
                                     company_element.text.strip() if company_element else None,
+                                    country_element,
                                     phone_element.text.strip() if phone_element else None,
+                                    email_element,
                                     web_element.text.strip() if web_element else None
                                 ])
 

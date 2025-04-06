@@ -63,7 +63,7 @@ class MainDisplay:
                 with open(file_path, 'w', newline='', encoding='utf-8') as csvfile:
                     writer = csv.writer(csvfile)
                     # Get the header from scraper.all_data if available, otherwise use a default
-                    header = ['Source', 'Country', 'CAS', 'Main Name', 'Sub Name', 'Company', 'Phone', 'Website']
+                    header = ['By', 'CAS', 'Main Name', 'Sub Name', 'Company', 'Country', 'Phone', 'Email', 'Website']
                     writer.writerow(header)
                     # Write the data rows, skipping the header if it was taken from all_data
                     for row in self.scrape_data[0 if self.scrape_data else 0:]:

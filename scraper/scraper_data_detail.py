@@ -5,6 +5,7 @@ import os
 from core.by import By as by
 from scraper.scraper_cheme_cn import ScraperChemeCN
 from scraper.scraper_cheme_en import ScraperChemeEN
+from scraper.scraper_echa import ScraperEcha
 
 
 class ScraperDataDetail:
@@ -37,9 +38,10 @@ class ScraperDataDetail:
             cheme = ScraperChemeCN(driver, self.casno_list, self.callback)
             return cheme.startScraper()
         elif self.target_name == by.SITE_NAME_ECHEM:
-            cheme = ScraperChemeEN(driver, self.casno_list, self.callback)
-            return cheme.startScraper()
+            echem = ScraperChemeEN(driver, self.casno_list, self.callback)
+            return echem.startScraper()
         elif self.target_name == by.SITE_NAME_IQVIA:
-            print("IQVIA")        
+            print("IQVIA")
         else:
-            print("ECHA")
+            echa = ScraperEcha(driver, self.casno_list, self.callback)
+            return echa.startScraper()

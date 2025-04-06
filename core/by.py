@@ -13,6 +13,6 @@ class By(object):
     SERVICE_IQVIA = 'https://www.customerportal.iqvia.com'
     SERVICE_CHEME = 'https://china.chemnet.com'
     SERVICE_ECHEM = 'https://www.chinachemnet.com/'
-    SERVICE_ECHA = 'https://www.chemblink.com/indexC.htm'
+    SERVICE_ECHA = 'https://www.chemblink.com/'
 
     MAX_GET_ROWS = 0

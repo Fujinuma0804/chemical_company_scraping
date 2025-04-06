@@ -53,15 +53,17 @@ class ScraperChemeCN:
                                 company_element = dl.select_one('tr > td:nth-of-type(2) > a')
                                 phone_element = dl.select_one('tr:nth-of-type(2) > td:nth-of-type(2)')
                                 web_element = dl.select_one('tr:nth-of-type(4) > td:nth-of-type(2) > a')
+                                email_element = None
 
                                 all_scraper_data.append([
                                     by_element,
-                                    country_element,
                                     cas_element.text.strip() if cas_element else None,
                                     name_main_element.text.strip() if name_main_element else None,
                                     name_sub_element.text.strip() if name_sub_element else None,
                                     company_element.text.strip() if company_element else None,
+                                    country_element,
                                     phone_element.text.strip() if phone_element else None,
+                                    email_element,
                                     web_element.text.strip() if web_element else None
                                 ])
 
