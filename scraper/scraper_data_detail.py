@@ -21,12 +21,13 @@ class ScraperDataDetail:
         pass
 
     def open_browser(self):
-
+        os.environ['WDM_SSL_VERIFY'] = '0'
         profile_path = f'{os.getcwd()}\\profile_edge'
         os.makedirs(profile_path, exist_ok=True)
 
         options = webdriver.EdgeOptions()
-
+        options.add_argument(f'--user-data-dir={profile_path}')
+        options.add_argument(f'--profile-directory={self.target_name}')
         options.add_experimental_option('excludeSwitches', ['enable-logging'])
         options.add_experimental_option("excludeSwitches", ['enable-automation', 'enable-logging'])
         options.page_load_strategy = 'eager'
