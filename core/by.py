@@ -14,5 +14,3 @@ class By(object):
     SERVICE_CHEME = 'https://china.chemnet.com'
     SERVICE_ECHEM = 'https://www.chinachemnet.com/'
     SERVICE_ECHA = 'https://www.chemblink.com/'
-
-    MAX_GET_ROWS = 0

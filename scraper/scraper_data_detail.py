@@ -6,6 +6,7 @@ from core.by import By as by
 from scraper.scraper_cheme_cn import ScraperChemeCN
 from scraper.scraper_cheme_en import ScraperChemeEN
 from scraper.scraper_echa import ScraperEcha
+# from webdriver_manager.microsoft import EdgeChromiumDriverManager
 
 
 class ScraperDataDetail:
@@ -31,6 +32,7 @@ class ScraperDataDetail:
         options.page_load_strategy = 'eager'
 
         service = Service(executable_path='./core/msedgedriver.exe')
+        # service = Service(EdgeChromiumDriverManager().install())
         service.creation_flags = CREATE_NO_WINDOW
         driver = webdriver.ChromiumEdge(service=service, options=options)
         driver.get(self.site_url)

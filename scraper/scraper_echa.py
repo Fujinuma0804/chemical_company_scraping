@@ -23,8 +23,8 @@ class ScraperEcha:
                 time.sleep(1)
                 soup = BeautifulSoup(self.driver.page_source, 'html.parser')
                 name_main_element = soup.select_one('div.right-side table.right > tbody > tr:nth-of-type(2) > td:nth-of-type(2)')
-                cas_element = soup.select_one('div.right-side table.right > tbody > tr:nth-of-type(8) > td:nth-of-type(2)')
-                items = soup.select_one('div.container table.left:nth-of-type(10) > caption > a')
+                cas_element = soup.select_one('div.right-side table.right > tbody > tr:nth-of-type(9) > td:nth-of-type(2)')
+                items = soup.select_one('div.container table.left:last-child > caption > a')
                 time.sleep(1)
                 href = items['href']
                 full_url = f"{by.SERVICE_ECHA}{href}"

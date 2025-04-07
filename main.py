@@ -4,7 +4,7 @@ from tkinter.font import Font
 from tkinter import filedialog
 from tkinter import ttk
 import os
-import sys
+# import sys
 from core.app_state import State
 from core.casno_list import CasnoList
 from scraper.scraper import Scraper
@@ -87,15 +87,15 @@ class MainDisplay:
         self.root.geometry(
             (f"{lw}x{lh}+{int(ww / 2 - lw / 2)}" + "+") + str(int(wh / 2 - lh / 2))
         )
-        self.set_icon()
+    #     self.set_icon()
 
-    def resource_path(self, relative_path):
-        if hasattr(sys, '_MEIPASS'):
-            return os.path.join(sys._MEIPASS, relative_path)
-        return os.path.join(os.path.abspath("."), relative_path)
+    # def resource_path(self, relative_path):
+    #     if hasattr(sys, '_MEIPASS'):
+    #         return os.path.join(sys._MEIPASS, relative_path)
+    #     return os.path.join(os.path.abspath("."), relative_path)
 
-    def set_icon(self):
-        self.root.iconbitmap(default=self.resource_path('favicon.ico'))
+    # def set_icon(self):
+    #     self.root.iconbitmap(default=self.resource_path('favicon.ico'))
 
     def disp_window_title(self):
         self.root.title("Chemical Search")
