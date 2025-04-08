@@ -21,5 +21,7 @@ class Scraper:
             return By.SERVICE_CHEME
         elif self.target_name == By.SITE_NAME_ECHEM:
             return By.SERVICE_ECHEM
-        else:
+        elif self.target_name == By.SITE_NAME_ECHA:
             return By.SERVICE_ECHA
+        else:
+            return By.ALL_SITE

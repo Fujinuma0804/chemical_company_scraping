@@ -48,8 +48,8 @@ class ScraperChemeCN:
                                 by_element = by.SITE_NAME_CHEME
                                 country_element = "China"
                                 cas_element = detail_soup.select_one('div.content > table > tr:nth-of-type(4) > td:nth-of-type(2)')
-                                name_main_element = detail_soup.select_one('div.content > table > tr:nth-of-type(1) > td:nth-of-type(2)')
-                                name_sub_element = detail_soup.select_one('div.content > table > tr:nth-of-type(2) > td:nth-of-type(2)')
+                                name_sub_element = detail_soup.select_one('div.content > table > tr:nth-of-type(1) > td:nth-of-type(2)')
+                                name_main_element = detail_soup.select_one('div.content > table > tr:nth-of-type(2) > td:nth-of-type(2)')
                                 company_element = dl.select_one('tr > td:nth-of-type(2) > a')
                                 phone_element = dl.select_one('tr:nth-of-type(2) > td:nth-of-type(2)')
                                 web_element = dl.select_one('tr:nth-of-type(4) > td:nth-of-type(2) > a')

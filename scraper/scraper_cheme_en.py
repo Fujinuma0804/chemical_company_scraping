@@ -52,8 +52,8 @@ class ScraperChemeEN:
                                 name_main_element = detail_soup.select_one('div.site')
                                 name_sub_element = None
                                 company_element = dl.select_one('div.main table a')
-                                phone_element = detail_soup.select_one('div.main table.tab_bottom tr:nth-of-type(3) > td:nth-of-type(2)')
-                                web_element = detail_soup.select_one('div.main table.tab_bottom tr:nth-of-type(4) > td:nth-of-type(4) > a')
+                                phone_element = dl.select_one('div.main table.tab_bottom tr:nth-of-type(3) > td:nth-of-type(2)')
+                                web_element = dl.select_one('div.main table.tab_bottom tr:nth-of-type(4) > td:nth-of-type(4) > a')
 
                                 all_scraper_data.append([
                                     by_element,
