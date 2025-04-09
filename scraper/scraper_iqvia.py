@@ -12,7 +12,6 @@ class ScraperIqvia:
         self.casno_list = casno_list
         self.callback = callback
 
-
     def startScraper(self):
         email = "mari.murata@agc.com"
         password = "procurE23@"
@@ -24,27 +23,17 @@ class ScraperIqvia:
         try:
             continue_button = self.driver.find_element(By.ID, "btnValidate")
             continue_button.click()
-
-            # try:
-            #     print("ok")
-            # except Exception as e:
-            #     print(e)
-
-            # time.sleep(1)
-            # textpsw = self.driver.find_element(By.ID, "txtPassword")
-            # if textpsw:
-            #     textpsw.send_keys(password)
-            #     loginbtn = self.driver.find_element(By.ID, "btnLogin")
-            
-            #     # loginbtn.click()
-            # else:
-            #     print("Error finding password field by ID")
+            time.sleep(1)
+            textpsw = self.driver.find_element(By.ID, "txtPassword")
+            if textpsw:
+                textpsw.send_keys(password)
+                loginbtn = self.driver.find_element(By.ID, "btnLogin")
+                loginbtn.click()
+            else:
+                print("Error finding password field by ID")
 
         except Exception as e:
             print(f"Error finding or clicking the button: {e}")
 
         for i in range(len(self.casno_list)):
             self.callback(f"{i + 1} of {len(self.casno_list)}")
-
-    # def buttonClick(self, event):
-    #     print("clicked")

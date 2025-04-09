@@ -63,7 +63,7 @@ class ScraperEcha:
 
                     for row in detail_soup.select(
                         "div.left-side table.left:nth-child(2) tr"
-                    ):  
+                    ):
                         if row.find(
                             "td", text=re.compile(r"中国")
                         ):
@@ -71,9 +71,8 @@ class ScraperEcha:
                             break
                         elif row.find(
                             "td", text=re.compile(r"公司驻地|Location")
-                        ):  # Use regex to find "公司驻地" or "Location"                            
+                        ):  # Use regex to find "公司驻地" or "Location"
                             country_element = row.select_one("td:nth-child(2)").text
-                            print(country_element)
                             break
 
                     for row in detail_soup.select(
@@ -86,6 +85,7 @@ class ScraperEcha:
                     web_element = detail_soup.select_one(
                         "div.left-side table.left:nth-child(2) tr:nth-child(1) a"
                     )
+                    print("lskdfjsldkfjlskdjflskdjflksd")
 
                     all_scraper_data.append(
                         [
@@ -98,7 +98,7 @@ class ScraperEcha:
                             ),
                             name_sub_element,
                             company_element.text.strip() if company_element else None,
-                            country_element if country_element else None,
+                            country_element,
                             phone_element.text.strip() if phone_element else None,
                             email_element.text.strip() if email_element else None,
                             web_element.text.strip() if web_element else None,

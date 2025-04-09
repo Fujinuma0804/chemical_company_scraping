@@ -68,3 +68,11 @@ class CasnoList:
             if row[colindex] == 'o':
                 list.append(row[self.COL_CAS_NO])
         return list
+
+    def get_all_casno_list(self):
+        list = []
+        list.append(self.get_casno_list(MyBy.SITE_NAME_IQVIA))
+        list.append(self.get_casno_list(MyBy.SITE_NAME_CHEME))
+        list.append(self.get_casno_list(MyBy.SITE_NAME_ECHEM))
+        list.append(self.get_casno_list(MyBy.SITE_NAME_ECHA))
+        return list

@@ -1,4 +1,5 @@
 from subprocess import CREATE_NO_WINDOW
+import time
 from selenium import webdriver
 from selenium.webdriver.chrome.service import Service
 import os
@@ -41,28 +42,43 @@ class ScraperDataDetail:
         # service = Service(EdgeChromiumDriverManager().install())
         service.creation_flags = CREATE_NO_WINDOW
         driver = webdriver.ChromiumEdge(service=service, options=options)
-        # if self.target_name == "All":            
-        driver.get(self.site_url)
+
+        # driver.get(self.site_url)
+
         if self.target_name == by.SITE_NAME_CHEME:
+            driver.get(self.site_url)
             cheme = ScraperChemeCN(driver, self.casno_list, self.callback)
             return cheme.startScraper()
         elif self.target_name == by.SITE_NAME_ECHEM:
+            driver.get(self.site_url)
             echem = ScraperChemeEN(driver, self.casno_list, self.callback)
             return echem.startScraper()
         elif self.target_name == by.SITE_NAME_IQVIA:
+            driver.get(self.site_url)
             iqvia = ScraperIqvia(driver, self.casno_list, self.callback)
             return iqvia.startScraper()
         elif self.target_name == by.SITE_NAME_ECHA:
+            driver.get(self.site_url)
             echa = ScraperEcha(driver, self.casno_list, self.callback)
             return echa.startScraper()
         else:
             all_data = []
-            cheme = ScraperChemeCN(driver, self.casno_list, self.callback)
-            all_data.extend(cheme.startScraper())  # Add results to all_data
-            echem = ScraperChemeEN(driver, self.casno_list, self.callback)
-            all_data.extend(echem.startScraper())
-            iqvia = ScraperIqvia(driver, self.casno_list, self.callback)
+            driver.get(self.site_url[0])
+            iqvia = ScraperIqvia(driver, self.casno_list[0], self.callback)
             all_data.extend(iqvia.startScraper())
-            echa = ScraperEcha(driver, self.casno_list, self.callback)
+            time.sleep(5)
+            driver = webdriver.ChromiumEdge(service=service, options=options)
+            driver.get(self.site_url[1])
+            cheme = ScraperChemeCN(driver, self.casno_list[1], self.callback)
+            all_data.extend(cheme.startScraper())  # Add results to all_data
+            time.sleep(5)
+            driver = webdriver.ChromiumEdge(service=service, options=options)
+            driver.get(self.site_url[2])
+            echem = ScraperChemeEN(driver, self.casno_list[2], self.callback)
+            all_data.extend(echem.startScraper())
+            time.sleep(5)
+            driver = webdriver.ChromiumEdge(service=service, options=options)
+            driver.get(self.site_url[3])
+            echa = ScraperEcha(driver, self.casno_list[3], self.callback)
             all_data.extend(echa.startScraper())
-            return all_data  # Return the combined data
+            return all_data

@@ -4,6 +4,7 @@ from tkinter.font import Font
 from tkinter import filedialog
 from tkinter import ttk
 import os
+from core.by import By
 from core.app_state import State
 from core.casno_list import CasnoList
 from scraper.scraper import Scraper
@@ -33,7 +34,10 @@ class MainDisplay:
         self.state = State.RUNNING
         self.set_state()
         cl = CasnoList(file_url=self.file_path)
-        casno_list = cl.get_casno_list(self.combo.get())
+        if (self.combo.get() == "All"):
+            casno_list = cl.get_all_casno_list()
+        else:
+            casno_list = cl.get_casno_list(self.combo.get())
         scraper = Scraper(casno_list=casno_list, target_name=self.combo.get(), cb=self.callback_scraper)
         self.scrape_data = scraper.start()
 
@@ -113,11 +117,11 @@ class MainDisplay:
         font = Font(family="Meiryo UI", size=10)
         self.combo = ttk.Combobox(
             self.root, font=font, state="readonly", values=[
-                "All",
-                "IQVIA",
-                "Chemnet(CN)",
-                "Chemnet(EN)",
-                "Chemblink"
+                By.SITE_NAME_ALL,
+                By.SITE_NAME_IQVIA,
+                By.SITE_NAME_CHEME,
+                By.SITE_NAME_ECHEM,
+                By.SITE_NAME_ECHA
             ]
         )
         self.combo.current(0)

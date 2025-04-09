@@ -5,6 +5,7 @@ The By implementation.
 
 class By(object):
 
+    SITE_NAME_ALL = "All"
     SITE_NAME_IQVIA = "IQVIA"
     SITE_NAME_CHEME = "Chemnet(CN)"
     SITE_NAME_ECHEM = "Chemnet(EN)"
