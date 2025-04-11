@@ -85,7 +85,6 @@ class ScraperEcha:
                     web_element = detail_soup.select_one(
                         "div.left-side table.left:nth-child(2) tr:nth-child(1) a"
                     )
-                    print("lskdfjsldkfjlskdjflskdjflksd")
 
                     all_scraper_data.append(
                         [

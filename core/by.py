@@ -17,3 +17,5 @@ class By(object):
     SERVICE_ECHA = "https://www.chemblink.com/"
 
     ALL_SITE = [SERVICE_IQVIA, SERVICE_CHEME, SERVICE_ECHEM, SERVICE_ECHA]
+
+    SERVICE_OTHER_IQVIA = "https://chemicalintelligence.customerportal.iqvia.com/"
