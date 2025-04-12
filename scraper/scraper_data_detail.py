@@ -29,8 +29,8 @@ class ScraperDataDetail:
         os.makedirs(profile_path, exist_ok=True)
 
         options = webdriver.EdgeOptions()
-        # options.add_argument(f'--user-data-dir={profile_path}')
-        # options.add_argument(f'--profile-directory={self.target_name}')
+        options.add_argument(f'--user-data-dir={profile_path}')
+        options.add_argument(f'--profile-directory={self.target_name}')
 
         options.add_experimental_option("excludeSwitches", ["enable-logging"])
         options.add_experimental_option(

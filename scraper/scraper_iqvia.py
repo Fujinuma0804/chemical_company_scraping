@@ -1,12 +1,14 @@
+from core.config import Config
 import re
 import time
+import keyring
 import requests
 from bs4 import BeautifulSoup
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import Select
 from selenium.webdriver.support.ui import WebDriverWait  # Import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
-
+from core.config import Config
 from core.by import By as by
 
 
@@ -16,11 +18,15 @@ class ScraperIqvia:
         self.driver = driver
         self.casno_list = casno_list
         self.callback = callback
+        self.config = Config()
 
     def startScraper(self):
         try:
-            email = "mari.murata@agc.com"
-            password = "Procure12@"
+            config_username = self.config.get_certification_id(by.CONFIG_IQVIA)
+            email = config_username if config_username is not None else "mari.murata@agc.com"
+            config_password = keyring.get_password(by.CONFIG_IQVIA, email)
+            password = config_password if config_password is not None else "Procure12@"
+
             all_scraper_data = []
             response = requests.get(self.driver.current_url)
             BeautifulSoup(response.content, "html.parser")

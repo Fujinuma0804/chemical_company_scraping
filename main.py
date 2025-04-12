@@ -8,11 +8,12 @@ from core.by import By
 from core.app_state import State
 from core.casno_list import CasnoList
 from scraper.scraper import Scraper
+from settings_dialog import SettingsDialog
 
 
 class MainDisplay:
 
-    file_path = './input/casno_list.xlsx'
+    file_path = "./input/casno_list.xlsx"
     BACKGROUND_COLOR = "#ffe4c4"
 
     def __init__(self):
@@ -34,22 +35,30 @@ class MainDisplay:
         self.state = State.RUNNING
         self.set_state()
         cl = CasnoList(file_url=self.file_path)
-        if (self.combo.get() == "All"):
+        if self.combo.get() == "All":
             casno_list = cl.get_all_casno_list()
         else:
             casno_list = cl.get_casno_list(self.combo.get())
-        scraper = Scraper(casno_list=casno_list, target_name=self.combo.get(), cb=self.callback_scraper)
+        scraper = Scraper(
+            casno_list=casno_list,
+            target_name=self.combo.get(),
+            cb=self.callback_scraper,
+        )
         self.scrape_data = scraper.start()
 
     def stop(self):
         self.state = State.FINISH
         self.set_state()
 
+    def disp_settings(self):
+        sd = SettingsDialog()
+        sd.show(self, self.root)
+
     def disp_input_folder(self):
         self.file_path = filedialog.askopenfilename(
-            initialdir=os.path.join(os.getcwd(), 'input'),
+            initialdir=os.path.join(os.getcwd(), "input"),
             title="Select a file",
-            filetypes=[("Excel Files", "*.xlsx*")]
+            filetypes=[("Excel Files", "*.xlsx*")],
         )
         if self.file_path:
             print(f"Selected file: {self.file_path}")
@@ -58,19 +67,29 @@ class MainDisplay:
 
     def disp_output_folder(self):
         if file_path := filedialog.asksaveasfilename(
-            initialdir=os.path.join(os.getcwd(), 'output'),
+            initialdir=os.path.join(os.getcwd(), "output"),
             title="Save CSV File",
             defaultextension=".csv",
             filetypes=[("CSV Files", "*.csv")],
         ):
             try:
-                with open(file_path, 'w', newline='', encoding='utf-8') as csvfile:
+                with open(file_path, "w", newline="", encoding="utf-8") as csvfile:
                     writer = csv.writer(csvfile)
                     # Get the header from scraper.all_data if available, otherwise use a default
-                    header = ['By', 'CAS', 'Main Name', 'Sub Name', 'Company', 'Country', 'Phone', 'Email', 'Website']
+                    header = [
+                        "By",
+                        "CAS",
+                        "Main Name",
+                        "Sub Name",
+                        "Company",
+                        "Country",
+                        "Phone",
+                        "Email",
+                        "Website",
+                    ]
                     writer.writerow(header)
                     # Write the data rows, skipping the header if it was taken from all_data
-                    for row in self.scrape_data[0 if self.scrape_data else 0:]:
+                    for row in self.scrape_data[0 if self.scrape_data else 0 :]:
                         writer.writerow(row)
                 self.set_result(f"CSV file saved to: {file_path}")
             except Exception as e:
@@ -103,10 +122,7 @@ class MainDisplay:
 
         font = Font(family="Meiryo UI", size=11)
 
-        self.btn_excute = tk.Button(
-            text="Execute",
-            command=lambda: self.start()
-        )
+        self.btn_excute = tk.Button(text="Execute", command=lambda: self.start())
         self.btn_excute.configure(font=font)
         self.btn_excute.place(x=20, y=20, width=80, height=60)
 
@@ -116,13 +132,16 @@ class MainDisplay:
 
         font = Font(family="Meiryo UI", size=10)
         self.combo = ttk.Combobox(
-            self.root, font=font, state="readonly", values=[
+            self.root,
+            font=font,
+            state="readonly",
+            values=[
                 By.SITE_NAME_ALL,
                 By.SITE_NAME_IQVIA,
                 By.SITE_NAME_CHEME,
                 By.SITE_NAME_ECHEM,
-                By.SITE_NAME_ECHA
-            ]
+                By.SITE_NAME_ECHA,
+            ],
         )
         self.combo.current(0)
         self.combo.place(x=200, y=20, width=530, height=25)
@@ -131,23 +150,21 @@ class MainDisplay:
         self.btn_input_files = tk.Button(
             text="Select Files", command=lambda: self.disp_input_folder()
         )
-        self.btn_input_files.configure(
-            font=font,
-            bg="floralwhite",
-            relief=tk.GROOVE
-        )
+        self.btn_input_files.configure(font=font, bg="floralwhite", relief=tk.GROOVE)
         self.btn_input_files.place(x=200, y=55, width=130, height=25)
 
         font = Font(family="Meiryo UI", size=10)
         self.btn_output_files = tk.Button(
             text="Export", command=lambda: self.disp_output_folder()
         )
-        self.btn_output_files.configure(
-            font=font,
-            bg="floralwhite",
-            relief=tk.GROOVE
-        )
+        self.btn_output_files.configure(font=font, bg="floralwhite", relief=tk.GROOVE)
         self.btn_output_files.place(x=610, y=55, width=120, height=25)
+
+        self.btn_settings = tk.Button(
+            text="Settings", command=lambda: self.disp_settings()
+        )
+        self.btn_settings.configure(font=font, bg="#ffff7a", relief=tk.GROOVE)
+        self.btn_settings.place(x=480, y=55, width=120, height=25)
 
         font = Font(family="Meiryo UI", size=10)
         self.txt_result = tk.Text(self.root)
@@ -167,7 +184,7 @@ class MainDisplay:
         self.root.update_idletasks()
 
     def set_state(self):
-        if (self.state == State.INITIAL):
+        if self.state == State.INITIAL:
             self.btn_excute["state"] = tk.NORMAL
             self.btn_excute.configure(bg="#ffff7a")
             self.btn_cancel["state"] = tk.DISABLED
@@ -176,12 +193,12 @@ class MainDisplay:
             self.btn_input_files.configure(bg="#ffff7a")
             self.btn_output_files["state"] = tk.DISABLED
             self.btn_output_files.configure(bg="lightgray")
-        if (self.state == State.IMPORT):
+        if self.state == State.IMPORT:
             self.btn_excute["state"] = tk.NORMAL
             self.btn_excute.configure(bg="#ffff7a")
             self.btn_output_files["state"] = tk.DISABLED
             self.btn_output_files.configure(bg="lightgray")
-        if (self.state == State.RUNNING):
+        if self.state == State.RUNNING:
             self.btn_excute["state"] = tk.DISABLED
             self.btn_excute.configure(bg="lightgray")
             self.btn_cancel["state"] = tk.NORMAL
@@ -190,7 +207,7 @@ class MainDisplay:
             self.btn_input_files.configure(bg="lightgray")
             self.btn_output_files["state"] = tk.DISABLED
             self.btn_output_files.configure(bg="lightgray")
-        if (self.state == State.FINISH):
+        if self.state == State.FINISH:
             self.btn_excute["state"] = tk.NORMAL
             self.btn_excute.configure(bg="#ffff7a")
             self.btn_cancel["state"] = tk.DISABLED
@@ -199,7 +216,7 @@ class MainDisplay:
             self.btn_input_files.configure(bg="#ffff7a")
             self.btn_output_files["state"] = tk.NORMAL
             self.btn_output_files.configure(bg="#ffff7a")
-        if (self.state == State.EXPORT):
+        if self.state == State.EXPORT:
             self.btn_input_files["state"] = tk.NORMAL
             self.btn_input_files.configure(bg="#ffff7a")
             self.btn_excute["state"] = tk.DISABLED

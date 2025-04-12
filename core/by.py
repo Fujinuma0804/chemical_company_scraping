@@ -19,3 +19,5 @@ class By(object):
     ALL_SITE = [SERVICE_IQVIA, SERVICE_CHEME, SERVICE_ECHEM, SERVICE_ECHA]
 
     SERVICE_OTHER_IQVIA = "https://chemicalintelligence.customerportal.iqvia.com/"
+
+    CONFIG_IQVIA = "IQ_VIA"
