@@ -21,3 +21,6 @@ class By(object):
     SERVICE_OTHER_IQVIA = "https://chemicalintelligence.customerportal.iqvia.com/"
 
     CONFIG_IQVIA = "IQ_VIA"
+    CONFIG_PROXY = "PROXY"
+    PROXY_IP = "PROXY_IP"
+    PROXY_PORT = "PROXY_PORT"

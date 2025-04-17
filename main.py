@@ -89,7 +89,7 @@ class MainDisplay:
                     ]
                     writer.writerow(header)
                     # Write the data rows, skipping the header if it was taken from all_data
-                    for row in self.scrape_data[0 if self.scrape_data else 0 :]:
+                    for row in self.scrape_data[0 if self.scrape_data else 0:]:
                         writer.writerow(row)
                 self.set_result(f"CSV file saved to: {file_path}")
             except Exception as e:
