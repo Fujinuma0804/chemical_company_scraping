@@ -219,8 +219,8 @@ class MainDisplay:
         if self.state == State.EXPORT:
             self.btn_input_files["state"] = tk.NORMAL
             self.btn_input_files.configure(bg="#ffff7a")
-            self.btn_excute["state"] = tk.DISABLED
-            self.btn_excute.configure(bg="lightgray")
+            self.btn_excute["state"] = tk.NORMAL
+            self.btn_excute.configure(bg="#ffff7a")
             self.btn_output_files["state"] = tk.DISABLED
             self.btn_output_files.configure(bg="lightgray")
 

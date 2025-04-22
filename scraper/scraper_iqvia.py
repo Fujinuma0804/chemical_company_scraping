@@ -127,7 +127,7 @@ class ScraperIqvia:
                                 except Exception:
                                     continue
                             time.sleep(1)
-                        time(1)
+                        time.sleep(1)
                     time.sleep(1)
 
                 else:

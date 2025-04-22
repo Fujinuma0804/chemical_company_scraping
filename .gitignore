@@ -1,3 +1,9 @@
 output/
 input/
 scraper/__pycache__/
+build/
+__pycache__/
+profile_edge/
+dist/
+main.spec
+core/__pycache__/
