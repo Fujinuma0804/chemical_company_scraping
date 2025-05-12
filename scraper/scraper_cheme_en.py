@@ -1,8 +1,12 @@
 import time
 import requests
+import certifi
+import urllib3
 from bs4 import BeautifulSoup
 from core.by import By as by
 
+# Disable warnings for unverified HTTPS requests (if using verify=False)
+urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 
 class ScraperChemeEN:
 
@@ -18,7 +22,9 @@ class ScraperChemeEN:
                 self.callback(f"{i + 1} of {len(self.casno_list)}")
                 cas_no = self.casno_list[i]
                 current_url = f"{by.SERVICE_ECHEM}Products/?f=plist&terms={cas_no}"
-                response = requests.get(current_url)
+                
+                # Use certifi for SSL verification
+                response = requests.get(current_url, verify=certifi.where())
                 soup = BeautifulSoup(response.text, 'html.parser')
                 search_pages = soup.select("p.page a")
                 search_list = soup.select("span.search_list a")
@@ -53,6 +59,7 @@ class ScraperChemeEN:
                                 name_sub_element = None
                                 company_element = dl.select_one('div.main table a')
                                 phone_element = dl.select_one('div.main table.tab_bottom tr:nth-of-type(3) > td:nth-of-type(2)')
+                                phone_text = f" {phone_element.text.strip()}" if phone_element else None
                                 web_element = dl.select_one('div.main table.tab_bottom tr:nth-of-type(4) > td:nth-of-type(4) > a')
 
                                 all_scraper_data.append([
@@ -62,7 +69,7 @@ class ScraperChemeEN:
                                     name_sub_element,
                                     company_element.text.strip() if company_element else None,
                                     country_element,
-                                    phone_element.text.strip() if phone_element else None,
+                                    phone_text,
                                     email_element,
                                     web_element.text.strip() if web_element else None
                                 ])

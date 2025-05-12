@@ -20,7 +20,7 @@ class ScraperChemeCN:
 
                 base_url = f"{by.SERVICE_CHEME}/product/"
                 current_url = f"{base_url}search.cgi?type=word&f=plist&terms={cas_no}"
-                response = requests.get(current_url)
+                response = requests.get(current_url, verify=False)
                 soup = BeautifulSoup(response.text, 'html.parser')
                 sj_list = soup.select("div.sj-list h4 > a:nth-of-type(1)")
                 casno_pages = soup.select("div.sj-list h6 a")
@@ -33,7 +33,7 @@ class ScraperChemeCN:
                         href = sj['href']
                         full_url = f"{base_url}{href}"
                         self.driver.get(full_url)
-                        detail_res = requests.get(full_url)
+                        detail_res = requests.get(full_url, verify=False)
                         detail_soup = BeautifulSoup(detail_res.content, 'html.parser')
                         detail_pages = detail_soup.select("div.gys h6 a")
 
@@ -41,7 +41,7 @@ class ScraperChemeCN:
                             p_href = page['href']
                             pages_url = f"{base_url}{p_href}"
                             self.driver.get(pages_url)
-                            detail_res = requests.get(pages_url)
+                            detail_res = requests.get(pages_url, verify=False)
                             detail_soup = BeautifulSoup(detail_res.content, 'html.parser')
 
                             for dl in detail_soup.select("div.gys dd table"):
@@ -52,6 +52,7 @@ class ScraperChemeCN:
                                 name_main_element = detail_soup.select_one('div.content > table > tr:nth-of-type(2) > td:nth-of-type(2)')
                                 company_element = dl.select_one('tr > td:nth-of-type(2) > a')
                                 phone_element = dl.select_one('tr:nth-of-type(2) > td:nth-of-type(2)')
+                                phone_text = f" {phone_element.text.strip()}" if phone_element else None
                                 web_element = dl.select_one('tr:nth-of-type(4) > td:nth-of-type(2) > a')
                                 email_element = None
 
@@ -62,11 +63,10 @@ class ScraperChemeCN:
                                     name_sub_element.text.strip() if name_sub_element else None,
                                     company_element.text.strip() if company_element else None,
                                     country_element,
-                                    phone_element.text.strip() if phone_element else None,
+                                    phone_text,
                                     email_element,
                                     web_element.text.strip() if web_element else None
                                 ])
-
                             time.sleep(1)
                         time.sleep(1)
                     time.sleep(1)

@@ -1,3 +1,4 @@
+import pip_system_certs.wrapt_requests
 import csv
 import tkinter as tk
 from tkinter.font import Font
