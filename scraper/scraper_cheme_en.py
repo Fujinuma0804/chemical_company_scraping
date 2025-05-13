@@ -1,12 +1,13 @@
 import time
-import requests
-import certifi
+# import requests
+# import certifi
 import urllib3
 from bs4 import BeautifulSoup
 from core.by import By as by
 
 # Disable warnings for unverified HTTPS requests (if using verify=False)
 urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
+
 
 class ScraperChemeEN:
 
@@ -22,10 +23,12 @@ class ScraperChemeEN:
                 self.callback(f"{i + 1} of {len(self.casno_list)}")
                 cas_no = self.casno_list[i]
                 current_url = f"{by.SERVICE_ECHEM}Products/?f=plist&terms={cas_no}"
-                
+                self.driver.get(current_url)
+
                 # Use certifi for SSL verification
-                response = requests.get(current_url, verify=certifi.where())
-                soup = BeautifulSoup(response.text, 'html.parser')
+                # response = requests.get(current_url, verify=certifi.where())
+                # soup = BeautifulSoup(response.text, 'html.parser')
+                soup = BeautifulSoup(self.driver.page_source, 'html.parser')
                 search_pages = soup.select("p.page a")
                 search_list = soup.select("span.search_list a")
                 for page in search_pages:
@@ -39,16 +42,18 @@ class ScraperChemeEN:
                         full_url = f"{href}"
                         self.driver.get(full_url)
 
-                        detail_res = requests.get(full_url)
-                        detail_soup = BeautifulSoup(detail_res.content, 'html.parser')
+                        # detail_res = requests.get(full_url)
+                        # detail_soup = BeautifulSoup(detail_res.content, 'html.parser')
+                        detail_soup = BeautifulSoup(self.driver.page_source, 'html.parser')
                         detail_pages = detail_soup.select("p.page a")
 
                         for page in detail_pages:
                             p_href = page['href']
                             pages_url = f"{p_href}"
                             self.driver.get(pages_url)
-                            detail_res = requests.get(pages_url)
-                            detail_soup = BeautifulSoup(detail_res.content, 'html.parser')
+                            # detail_res = requests.get(pages_url)
+                            # detail_soup = BeautifulSoup(detail_res.content, 'html.parser')
+                            detail_soup = BeautifulSoup(self.driver.page_source, 'html.parser')
 
                             for dl in detail_soup.select("div.main table.tab_bottom"):
                                 by_element = by.SITE_NAME_ECHEM

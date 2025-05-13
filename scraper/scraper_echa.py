@@ -1,9 +1,9 @@
 import re
 import time
 from bs4 import BeautifulSoup
-import requests
+# import requests
 from core.by import By as by
-import certifi
+# import certifi
 import urllib3
 
 # Disable warnings for unverified HTTPS requests (if using verify=False)
@@ -31,9 +31,23 @@ class ScraperEcha:
                 name_main_element = soup.select_one(
                     "div.right-side table.right > tbody > tr:nth-of-type(2) > td:nth-of-type(2)"
                 )
-                name_sub_element = soup.select_one(
-                    "div.right-side table.right > tbody > tr:nth-of-type(3) > td:nth-of-type(2)"
-                )
+
+                for row in soup.select(
+                    "div.right-side table.right > tbody > tr:nth-of-type(3)"
+                ):
+                    if row.find(
+                        "td", text=re.compile(r"Synonyms|别名")
+                    ):
+                        name_sub_element = row.select_one("td:nth-child(2)")
+                        break
+                    else:
+                        name_sub_element = None
+                        break
+
+                # name_sub_element = soup.select_one(
+                #     "div.right-side table.right > tbody > tr:nth-of-type(3) > td:nth-of-type(2)"
+                # )
+
                 # cas_element = soup.select_one(
                 #     "div.right-side table.right > tbody > tr:nth-of-type(9) > td:nth-of-type(2)"
                 # )
@@ -45,8 +59,9 @@ class ScraperEcha:
                 full_url = f"{by.SERVICE_ECHA}{href}"
                 self.driver.get(full_url)
                 time.sleep(1)
-                all_res = requests.get(full_url, verify=certifi.where())
-                all_soup = BeautifulSoup(all_res.content, "html.parser")
+                # all_res = requests.get(full_url, verify=certifi.where())
+                # all_soup = BeautifulSoup(all_res.content, "html.parser")
+                all_soup = BeautifulSoup(self.driver.page_source, "html.parser")
                 all_items = all_soup.select(
                     "div.right-side table.right tr:has(a[href*='/webs/']) a[href*='/webs/']"
                 )
@@ -54,15 +69,16 @@ class ScraperEcha:
                 for item in all_items:
                     href = item["href"]
                     all_url = f"{by.SERVICE_ECHA}{href}"
-                    all_res = self.driver.get(all_url)
+                    # all_res = self.driver.get(all_url)
+                    self.driver.get(all_url)
                     time.sleep(1)
 
-                    detail_res = requests.get(all_url, verify=certifi.where())
-                    detail_soup = BeautifulSoup(detail_res.content, "html.parser")
+                    # detail_res = requests.get(all_url, verify=certifi.where())
+                    detail_soup = BeautifulSoup(self.driver.page_source, "html.parser")
 
                     by_element = by.SITE_NAME_ECHA
                     company_element = detail_soup.select_one(
-                        "div.left-side table.left tr:nth-child(2) th"
+                        "div.container div.left-side div.left-wrapper table.left tbody tr th"
                     )
                     phone_element = detail_soup.select_one(
                         "div.left-side table.left:nth-child(2) tr:nth-child(2) td:nth-child(2)"
