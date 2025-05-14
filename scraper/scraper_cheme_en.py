@@ -61,6 +61,7 @@ class ScraperChemeEN:
                                 cas_element = cas_no
                                 email_element = None
                                 name_main_element = detail_soup.select_one('div.site')
+                                
                                 name_sub_element = None
                                 company_element = dl.select_one('div.main table a')
                                 phone_element = dl.select_one('div.main table.tab_bottom tr:nth-of-type(3) > td:nth-of-type(2)')
@@ -70,7 +71,7 @@ class ScraperChemeEN:
                                 all_scraper_data.append([
                                     by_element,
                                     cas_element,
-                                    name_main_element.text.split('>')[-1].strip() if name_main_element else None,
+                                    name_main_element.text.split('>')[-1].replace(" Suppliers List", "").strip() if name_main_element else None,
                                     name_sub_element,
                                     company_element.text.strip() if company_element else None,
                                     country_element,

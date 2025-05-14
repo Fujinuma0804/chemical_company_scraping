@@ -1,4 +1,3 @@
-import pip_system_certs.wrapt_requests
 from selenium import webdriver
 from selenium.webdriver.chrome.service import Service
 # from selenium.webdriver.common.proxy import Proxy, ProxyType
@@ -10,7 +9,6 @@ from scraper.scraper_echa import ScraperEcha
 from scraper.scraper_iqvia import ScraperIqvia
 from subprocess import CREATE_NO_WINDOW
 # from webdriver_manager.microsoft import EdgeChromiumDriverManager
-import keyring
 
 import os
 import time

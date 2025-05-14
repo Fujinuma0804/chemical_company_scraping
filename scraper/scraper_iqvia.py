@@ -39,7 +39,7 @@ class ScraperIqvia:
                 continue_button = self.driver.find_element(By.ID, "btnValidate")
                 continue_button.click()
             except Exception:
-                print("Error finding username field by ID")            
+                print("Error finding username field by ID")
             textpsw = self.driver.find_element(By.ID, "txtPassword")
             if textpsw:
                 textpsw.send_keys(password)
@@ -126,8 +126,18 @@ class ScraperIqvia:
                             detail_elements = BeautifulSoup(self.driver.page_source, "html.parser")
                             contact_sections = detail_elements.select("div.section-contact")
                             for contact_item in contact_sections:
-                                web_element = contact_item.find(text=re.compile(r"Web:")).find_next("a").text if contact_item.find(text=re.compile(r"Web:")) else None
-                                email_element = contact_item.find(text=re.compile(r"Email:")).find_next("a").text if contact_item.find(text=re.compile(r"Email:")) else None
+                                web_element = (
+                                    contact_item.find(text=re.compile(r"Web:"))
+                                    .find_next("a").text
+                                    if contact_item.find(text=re.compile(r"Web:"))
+                                    else None
+                                )
+                                email_element = (
+                                    contact_item.find(text=re.compile(r"Email:"))
+                                    .find_next("a").text
+                                    if contact_item.find(text=re.compile(r"Email:"))
+                                    else None
+                                )
                             time.sleep(1)
                             all_scraper_data.append([
                                 by_element,
