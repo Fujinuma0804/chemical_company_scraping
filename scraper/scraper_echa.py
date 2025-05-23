@@ -26,9 +26,23 @@ class ScraperEcha:
                 self.driver.get(current_url)
                 time.sleep(1)
                 soup = BeautifulSoup(self.driver.page_source, "html.parser")
-                name_main_element = soup.select_one(
-                    "div.right-side table.right > tbody > tr:nth-of-type(2) > td:nth-of-type(2)"
-                )
+
+                for row in soup.select(
+                    "div.right-side table.right > tbody"
+                ):
+                    if row.find(
+                        "td", text=re.compile(r"英文名")
+                    ):
+                        name_main_element = row.select_one("td:nth-child(2)")
+                        break
+                    elif row.find(
+                        "th", text=re.compile(r"英文名")
+                    ):
+                        name_main_element = row.select_one("th:nth-child(2)")
+                        break
+                    else:
+                        name_main_element = None
+                        break
 
                 for row in soup.select(
                     "div.right-side table.right > tbody > tr:nth-of-type(3)"
@@ -45,15 +59,18 @@ class ScraperEcha:
                 items = soup.select_one(
                     "div.container table.left:last-child > caption > a"
                 )
-                time.sleep(1)
-                href = items["href"]
-                full_url = f"{by.SERVICE_ECHA}{href}"
-                self.driver.get(full_url)
-                time.sleep(1)
-                all_soup = BeautifulSoup(self.driver.page_source, "html.parser")
-                all_items = all_soup.select(
-                    "div.right-side table.right tr:has(a[href*='/webs/']) a[href*='/webs/']"
-                )
+                if items:
+                    href = items["href"]
+                    full_url = f"{by.SERVICE_ECHA}{href}"
+                    self.driver.get(full_url)
+                    time.sleep(1)
+                    all_soup = BeautifulSoup(self.driver.page_source, "html.parser")
+                    all_items = all_soup.select(
+                        "div.right-side table.right tr:has(a[href*='/webs/']) a[href*='/webs/']"
+                    )
+                else:
+                    self.callback(f"Warning: No items found for CAS No: {cas_no}")
+                    continue
 
                 for item in all_items:
                     href = item["href"]
@@ -119,6 +136,6 @@ class ScraperEcha:
 
         finally:
             self.callback("Completed!!!")
-            self.driver.close()
+            # self.driver.close()
 
         return all_scraper_data
